@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-brand-beige: #FAF9F6;
+  --color-brand-charcoal: #151515;
+  --color-brand-muted: #6B6A66;
+  --color-brand-gold: #C5A880;
+  --color-bg-secondary: #f5f2ea;
+  --color-border-primary: rgba(21, 21, 21, 0.15);
+  --color-outline-stroke: rgba(21, 21, 21, 0.2);
+  --color-outline-hover: rgba(21, 21, 21, 0.5);
+  --grid-dot-color: rgba(0, 0, 0, 0.08);
+  --scrollbar-track: #FAF9F6;
+  --scrollbar-thumb: #D5D2CA;
+  --scrollbar-thumb-hover: #C5A880;
+  --selection-bg: #151515;
+  --selection-text: #FAF9F6;
+}
+
+.dark-theme {
+  --color-brand-beige: #050505;
+  --color-brand-charcoal: #ffffff;
+  --color-brand-muted: #8e8e8e;
+  --color-brand-gold: #ffffff;
+  --color-bg-secondary: #0b0b0b;
+  --color-border-primary: rgba(255, 255, 255, 0.1);
+  --color-outline-stroke: rgba(255, 255, 255, 0.2);
+  --color-outline-hover: rgba(255, 255, 255, 0.5);
+  --grid-dot-color: rgba(255, 255, 255, 0.08);
+  --scrollbar-track: #050505;
+  --scrollbar-thumb: #222222;
+  --scrollbar-thumb-hover: #444444;
+  --selection-bg: #ffffff;
+  --selection-text: #000000;
+}
+
+@theme {
+  --font-serif: "Noto Serif SC", "Cinzel", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-brand-beige: var(--color-brand-beige);
+  --color-brand-charcoal: var(--color-brand-charcoal);
+  --color-brand-muted: var(--color-brand-muted);
+  --color-brand-gold: var(--color-brand-gold);
+}
+
+/* Bold Typography Theme Styles */
+.text-outline {
+  -webkit-text-stroke: 1px var(--color-outline-stroke);
+  color: transparent;
+}
+
+.text-outline:hover {
+  -webkit-text-stroke: 1px var(--color-outline-hover);
+}
+
+.grid-pattern {
+  background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+}
+
+/* Dynamic system-wide color mappings */
+.bg-\[\#F5F2EA\], 
+.bg-\[\#FAF9F6\], 
+.bg-\[\#FAF6EE\],
+.bg-\[\#FAF9F6\]\/90 {
+  background-color: var(--color-bg-secondary) !important;
+}
+
+.bg-brand-beige {
+  background-color: var(--color-brand-beige) !important;
+}
+
+.border-\[\#EBE8DF\], 
+.border-\[\#EBE8DF\]\/50, 
+.border-\[\#EBE8DF\]\/60 {
+  border-color: var(--color-border-primary) !important;
+}
+
+.text-brand-muted {
+  color: var(--color-brand-muted) !important;
+}
+
+.text-brand-gold {
+  color: var(--color-brand-gold) !important;
+}
+
+.text-brand-charcoal {
+  color: var(--color-brand-charcoal) !important;
+}
+
+/* Overwrite footer hardcoded values dynamically based on root classes */
+.light-theme .bg-\[\#0a0a0a\] {
+  background-color: #FAF6EE !important;
+}
+.light-theme .bg-\[\#111111\] {
+  background-color: #EBE8DF !important;
+}
+.light-theme .border-white\/10 {
+  border-color: rgba(21, 21, 21, 0.1) !important;
+}
+.light-theme .text-white {
+  color: #151515 !important;
+}
+.light-theme .text-brand-beige\/60 {
+  color: rgba(21, 21, 21, 0.6) !important;
+}
+.light-theme .text-brand-beige\/70 {
+  color: rgba(21, 21, 21, 0.7) !important;
+}
+.light-theme .text-brand-beige\/40 {
+  color: rgba(21, 21, 21, 0.4) !important;
+}
+.light-theme .text-brand-beige\/25 {
+  color: rgba(21, 21, 21, 0.25) !important;
+}
+
+/* Smooth color transition for all layout components during automatic switching */
+.light-theme,
+.dark-theme,
+.light-theme *,
+.dark-theme * {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 800ms;
+}
+
+/* Custom scrollbar styling to match the premium theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Elegant selection colors */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+
