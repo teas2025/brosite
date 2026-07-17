@@ -90,6 +90,36 @@ video {
   max-width: 100%;
 }
 
+.hover-lift-card {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hover-lift-card:hover {
+  transform: translateY(-6px) scale(1.018) !important;
+}
+
+.hover-text-soft {
+  display: block;
+  transform-origin: left center;
+  transition: transform 260ms ease, color 260ms ease;
+}
+
+.hover-text-soft:hover {
+  transform: scale(1.018);
+}
+
+.project-title-one-line {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap !important;
+  text-wrap: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+
 /* Bold Typography Theme Styles */
 .text-outline {
   -webkit-text-stroke: 1px var(--color-outline-stroke);
@@ -227,4 +257,3 @@ video {
     line-height: 1.2 !important;
   }
 }
-

@@ -14,17 +14,17 @@ export default function Philosophy() {
     <section id="philosophy" className="py-24 bg-[#F5F2EA] border-t border-[#EBE8DF]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 border-b border-[#EBE8DF] pb-8">
-          <div className="max-w-xl">
+        <div className="flex flex-col gap-6 mb-16 border-b border-[#EBE8DF] pb-8">
+          <div className="w-full">
             <span className="text-xs font-mono font-medium tracking-[0.3em] text-brand-gold uppercase block mb-3">
               OUR STATEMENT · 品牌宣言
             </span>
-            <h2 className="text-3xl md:text-5xl font-sans text-brand-charcoal font-black tracking-tighter leading-tight">
+            <h2 className="text-[clamp(1.05rem,4.6vw,3rem)] font-sans text-brand-charcoal font-black tracking-tight leading-tight whitespace-nowrap origin-left transition-transform duration-300 ease-out hover:scale-[1.025] cursor-default">
               为什么是“不若” (brooo)？
             </h2>
           </div>
-          <div className="mt-4 md:mt-0 max-w-sm">
-            <p className="text-xs md:text-sm text-brand-muted leading-relaxed font-light">
+          <div className="w-full">
+            <p className="hover-text-soft text-xs md:text-sm text-brand-muted leading-relaxed font-light">
               《庄子·逍遥游》有云：“与其誉之不若两忘而化其道。” 在碎片化与算法横行的信息时代，与其追逐暂时的喧嚣，不若回归好内容的本质。
             </p>
           </div>
@@ -39,7 +39,7 @@ export default function Philosophy() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ delay: index * 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-brand-beige border border-[#EBE8DF] p-8 md:p-10 rounded-3xl flex flex-col justify-between group hover:shadow-xl hover:shadow-brand-charcoal/[0.02] hover:-translate-y-1 transition-all duration-500"
+              className="hover-lift-card bg-brand-beige border border-[#EBE8DF] p-8 md:p-10 rounded-3xl flex flex-col justify-between group hover:shadow-xl hover:shadow-brand-charcoal/[0.04] transition-all duration-500"
               id={`philosophy-card-${index}`}
             >
               <div>
@@ -58,7 +58,7 @@ export default function Philosophy() {
                   <span className="text-sm font-sans text-brand-muted font-light line-through decoration-brand-gold/40 decoration-[1.5px] mr-2">
                     {item.prefix}，
                   </span>
-                  <span className="text-brand-charcoal font-semibold mt-1">
+                  <span className="text-brand-charcoal font-semibold mt-1 origin-left transition-transform duration-300 group-hover:scale-[1.05]">
                     {item.suffix}。
                   </span>
                 </h3>
@@ -70,7 +70,7 @@ export default function Philosophy() {
               </div>
 
               {/* In-depth rationale */}
-              <p className="text-sm text-brand-muted leading-relaxed font-light border-t border-[#EBE8DF]/60 pt-6">
+              <p className="text-sm text-brand-muted leading-relaxed font-light border-t border-[#EBE8DF]/60 pt-6 origin-left transition-transform duration-300 group-hover:scale-[1.025]">
                 {item.description}
               </p>
             </motion.div>
@@ -85,7 +85,7 @@ export default function Philosophy() {
           transition={{ duration: 1 }}
           className="mt-20 border border-brand-charcoal/10 rounded-3xl p-8 md:p-12 bg-brand-charcoal text-brand-beige relative overflow-hidden"
         >
-          <p className="relative z-10 text-sm md:text-base font-sans font-light leading-8 md:leading-9 text-brand-beige/90 max-w-5xl">
+          <p className="hover-text-soft relative z-10 text-sm md:text-base font-sans font-light leading-8 md:leading-9 text-brand-beige/90 max-w-5xl">
             不若传媒是充满先锋创造力的初创型内容传媒机构。由三位00后青年合伙人联合创立。我们兼具新生代审美视野、成熟落地执行能力，打破传统传媒行业固化套路，融合实拍影视、新媒体运营、AI智能创作三大业务板块，拒绝流水线模板化量产内容，以年轻化视角读懂当下流量市场，以专业落地能力承接商业需求，兼顾高级视觉质感与真实转化效果，为各行各业品牌打造高适配、高活力、高性价比的一站式内容解决方案。
           </p>
         </motion.div>

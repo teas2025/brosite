@@ -31,6 +31,7 @@ export interface CreativeBrief {
   id: string;
   clientName: string;
   email: string;
+  phone?: string;
   serviceType: string;
   budget: string;
   description: string;

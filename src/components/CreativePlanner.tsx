@@ -7,6 +7,8 @@ import {
 import { CreativeBrief } from '../types';
 
 export default function CreativePlanner() {
+  const contactEmail = 'lumi.qiu@broo.media';
+  const formSubmitEndpoint = `https://formsubmit.co/ajax/${contactEmail}`;
   const [step, setStep] = useState(1);
   const [clientName, setClientName] = useState('');
   const [email, setEmail] = useState('');
@@ -16,6 +18,7 @@ export default function CreativePlanner() {
   const [description, setDescription] = useState('');
   const [submittedBrief, setSubmittedBrief] = useState<CreativeBrief | null>(null);
   const [history, setHistory] = useState<CreativeBrief[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Load submissions from localStorage on load
   useEffect(() => {
@@ -52,8 +55,61 @@ export default function CreativePlanner() {
     setStep(prev => Math.max(1, prev - 1));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const sendBriefEmail = async (brief: CreativeBrief) => {
+    const response = await fetch(formSubmitEndpoint, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `不若传媒官网共创 Brief - ${brief.clientName}`,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: brief.email,
+        _url: window.location.href,
+        source: 'brooo 官网共创表单',
+        clientName: brief.clientName,
+        email: brief.email,
+        phone: brief.phone || '未填写',
+        serviceType: brief.serviceType,
+        budget: brief.budget,
+        description: brief.description,
+        createdAt: brief.createdAt,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Brief email submission failed');
+    }
+  };
+
+  const openEmailDraft = (brief: CreativeBrief) => {
+    const subject = `不若传媒官网共创 Brief - ${brief.clientName}`;
+    const body = [
+      '你好，不若传媒：',
+      '',
+      '我通过官网提交了一份共创 Brief，信息如下：',
+      '',
+      `称呼：${brief.clientName}`,
+      `邮箱：${brief.email}`,
+      `手机：${brief.phone || '未填写'}`,
+      `服务类型：${brief.serviceType}`,
+      `预算范围：${brief.budget}`,
+      `提交时间：${brief.createdAt}`,
+      '',
+      '项目需求：',
+      brief.description,
+      '',
+      '期待你们联系我。',
+    ].join('\n');
+
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (!clientName || !email) {
       alert('请填写您的称呼和联系邮箱，方便我们与您取得联系。');
       return;
@@ -63,12 +119,24 @@ export default function CreativePlanner() {
       id: 'brief-' + Date.now(),
       clientName,
       email,
+      phone,
       serviceType: services.find(s => s.id === serviceType)?.label || serviceType,
       budget: budgets.find(b => b.id === budget)?.label || budget,
       description: description || '暂无详细描述，期待面对面沟通。',
       createdAt: new Date().toLocaleString('zh-CN', { hour12: false }),
       status: 'pending'
     };
+
+    setIsSubmitting(true);
+
+    try {
+      await sendBriefEmail(newBrief);
+    } catch (err) {
+      console.error(err);
+      alert(`提交暂时失败，请稍后再试，或直接发送邮件至 ${contactEmail}`);
+      setIsSubmitting(false);
+      return;
+    }
 
     // Save to local list and localStorage
     const updatedHistory = [newBrief, ...history];
@@ -81,6 +149,7 @@ export default function CreativePlanner() {
 
     setSubmittedBrief(newBrief);
     setStep(4); // Show success & AI response
+    setIsSubmitting(false);
   };
 
   const handleDeleteBrief = (id: string) => {
@@ -106,37 +175,20 @@ export default function CreativePlanner() {
   const getStrategistResponse = () => {
     if (!submittedBrief) return '';
 
-    let strategyHint = '';
-    if (serviceType === 'video') {
-      if (budget === '5-10w') {
-        strategyHint = '针对您的预算，我们将集中精力打造一支1分钟、强核心、具有情感张力的社交媒体微电影，或者2支精致的产品场景短视频，并在灯光与声音设计上保持院线质感，避开昂贵的多地转场开支。';
-      } else {
-        strategyHint = '在10万以上的预算范畴下，不若主创团队能够为您规划一整套“情感微电影 (3分钟内) + 3个创意社交传播切片”的视听内容组合拳。我们将提供独家合作新锐导演、资深影视级摄影班底，并在叙事层面打碎陈词滥调，将品牌的核心DNA提炼为直击人心的故事。';
-      }
-    } else if (serviceType === 'account') {
-      strategyHint = '自媒体服务不只是发发图文，更是对平台算法、账号定位和内容节奏的系统运营。我们将基于小红书、抖音、视频号等平台特点，为您定制包含『账号定位 + 选题规划 + 爆款脚本 + 数据复盘』的整体方案。';
-    } else if (serviceType === 'ai-photo') {
-      strategyHint = 'AI与产品拍摄的无缝融合，是打破空间和预算天花板的超级武器。我们将为您提供高端微距棚拍，并依托自研 AI 模型，将其极速合成为极具赛博朋克或极简艺术的高级商业大片，为您提供多风格、高产出的电商主图与社交媒体爆破海报。';
-    } else {
-      strategyHint = '我们会先拆解您的业务目标、内容资产和投放场景，再组合视频、自媒体与 AI 制作能力，为您输出更适合当前阶段的内容方案。';
-    }
-
-    return `您好 ${clientName}，我是不若传媒 (brooo Media) 的资深创意总监。
-非常感谢您对不若的信任！我已经仔细阅读了您提交的《${submittedBrief.serviceType}》共创 brief。
-
-【初步评估与诊断方案】：
-${strategyHint}
-
-【下一步安排】：
-我已将此项 brief 标记为【战略级共创项目】并分配给创意一号部。我们的项目合伙人将在 24 小时内（通常更短）通过邮箱 ${email} 或手机与您联系，邀约一次 30 分钟的线上创意私享会，为您呈现细化的大纲创意。
-
-与其寻找普通执行方，不若与我们共创经典。期待与您的深谈！`;
+    return [
+      `\u60a8\u597d ${clientName}\uff0c\u6211\u4eec\u662f\u4e0d\u82e5\u4f20\u5a92 (brooo Media) \u8054\u5408\u521b\u59cb\u56e2\u961f\u3002`,
+      '\u975e\u5e38\u611f\u8c22\u60a8\u5bf9\u4e0d\u82e5\u7684\u4fe1\u4efb\uff01',
+      `\u6211\u4eec\u5df2\u7ecf\u6536\u5230\u60a8\u63d0\u4ea4\u7684\u300a${submittedBrief.serviceType}\u300b\u5171\u521b brief\u3002`,
+      '',
+      '\u3010\u4e0b\u4e00\u6b65\u5b89\u6392\u3011\uff1a',
+      '\u6211\u4eec\u5c06\u5728\u6536\u5230\u4fe1\u606f\u540e24\u5c0f\u65f6\u5185\u4e0e\u60a8\u53d6\u5f97\u8054\u7cfb\uff0c\u671f\u5f85\u4e0e\u60a8\u6df1\u8c08\u3002',
+    ].join('\n');
   };
 
   return (
     <section id="brief-builder" className="py-20 md:py-24 bg-[#F5F2EA] border-t border-[#EBE8DF]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Column Left: Information Panel */}
           <div className="lg:col-span-5 space-y-8">
@@ -145,29 +197,12 @@ ${strategyHint}
                 START CO-CREATION · 灵感共创
               </span>
               <h2 className="text-3xl md:text-5xl font-sans text-brand-charcoal font-black tracking-tighter leading-tight">
-                与其等待灵感，<span className="block font-black mt-1">不若开始行动。</span>
+                <span className="inline-block origin-left transition-transform duration-300 ease-out hover:scale-[1.035] cursor-default">与其等待灵感，</span>
+                <span className="block font-black mt-1 origin-left transition-transform duration-300 ease-out hover:scale-[1.035] cursor-default">不若开始行动。</span>
               </h2>
-              <p className="text-sm text-brand-muted leading-relaxed font-light mt-6">
+              <p className="hover-text-soft text-sm text-brand-muted leading-relaxed font-light mt-6">
                 在这里提交您的品牌想法，让我们一起通过美学与叙事将其化为商业奇迹。我们不提倡生硬的买卖，而是将您的 brief 视为我们共同孕育的艺术品。
               </p>
-            </div>
-
-            {/* Micro details / Trust factors */}
-            <div className="space-y-4 border-t border-[#EBE8DF] pt-8">
-              <div className="flex items-start space-x-3">
-                <div className="w-5 h-5 bg-brand-charcoal rounded-full flex items-center justify-center text-brand-gold font-mono text-[10px] mt-0.5 shrink-0">1</div>
-                <div>
-                  <span className="text-xs font-semibold text-brand-charcoal block">主创亲自领衔</span>
-                  <p className="text-[11px] text-brand-muted font-light mt-1">不若传媒创始人及资深创意总监将深度参与 briefs 评估，不外包不敷衍。</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <div className="w-5 h-5 bg-brand-charcoal rounded-full flex items-center justify-center text-brand-gold font-mono text-[10px] mt-0.5 shrink-0">2</div>
-                <div>
-                  <span className="text-xs font-semibold text-brand-charcoal block">24小时极速反馈</span>
-                  <p className="text-[11px] text-brand-muted font-light mt-1">提交共创意向后，我们将在 24 小时内响应并提供初步美学审计思路。</p>
-                </div>
-              </div>
             </div>
 
             {/* Offline Contact Details */}
@@ -178,7 +213,7 @@ ${strategyHint}
               
               <div className="flex items-center space-x-3 text-xs text-brand-charcoal">
                 <Mail className="w-4 h-4 text-brand-gold shrink-0" />
-                <span className="font-mono">lumi.qiu@broo.media</span>
+                <span className="font-mono">{contactEmail}</span>
               </div>
               <div className="flex items-center space-x-3 text-xs text-brand-charcoal">
                 <MapPin className="w-4 h-4 text-brand-gold shrink-0" />
@@ -188,7 +223,7 @@ ${strategyHint}
           </div>
 
           {/* Column Right: Interactive Brief Form or Success Result */}
-          <div className="lg:col-span-7 bg-brand-beige border border-[#EBE8DF] rounded-3xl p-5 sm:p-6 md:p-10 shadow-lg relative flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-brand-beige border border-[#EBE8DF] rounded-3xl p-5 sm:p-6 md:p-8 shadow-lg relative flex flex-col justify-between">
             
             <AnimatePresence mode="wait">
               {step < 4 ? (
@@ -198,7 +233,7 @@ ${strategyHint}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.4 }}
-                  className="space-y-6"
+                  className="space-y-5"
                 >
                   {/* Step Indicators */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EBE8DF] pb-4">
@@ -390,7 +425,8 @@ ${strategyHint}
                       <button
                         type="submit"
                         onClick={handleSubmit}
-                        className="w-full sm:w-auto bg-brand-gold hover:bg-brand-gold/90 text-brand-charcoal text-xs font-semibold tracking-wider px-5 sm:px-7 py-3.5 rounded-full flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-brand-gold/10 cursor-pointer"
+                        disabled={isSubmitting}
+                        className="w-full sm:w-auto bg-brand-gold hover:bg-brand-gold/90 disabled:opacity-60 disabled:cursor-not-allowed text-brand-charcoal text-xs font-semibold tracking-wider px-5 sm:px-7 py-3.5 rounded-full flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-brand-gold/10 cursor-pointer"
                         id="planner-submit-btn"
                       >
                         <Send className="w-3.5 h-3.5 shrink-0" />
@@ -408,24 +444,22 @@ ${strategyHint}
                   transition={{ duration: 0.6 }}
                   className="space-y-6"
                 >
-                  <div className="flex items-center space-x-3 text-emerald-600 bg-emerald-50 border border-emerald-100 p-4 rounded-2xl">
+                  <div className="flex items-center space-x-3 text-emerald-600 bg-emerald-50 border border-emerald-100 px-5 py-4 rounded-2xl">
                     <CheckCircle className="w-6 h-6 shrink-0" />
                     <div>
                       <span className="text-sm font-semibold block">Brief 提交成功！</span>
-                      <span className="text-[11px] font-light">系统已将灵感单同步至不若主创策划室</span>
                     </div>
                   </div>
 
                   {/* Immersive Strategist response block */}
-                  <div className="bg-brand-charcoal text-brand-beige p-6 md:p-8 rounded-2xl border border-brand-gold/20 shadow-xl space-y-4">
-                    <div className="flex items-center justify-between border-b border-brand-beige/10 pb-4">
+                  <div className="bg-brand-charcoal text-brand-beige p-5 md:p-6 rounded-2xl border border-brand-gold/20 shadow-xl space-y-4">
+                    <div className="flex items-center justify-between border-b border-brand-beige/10 pb-3">
                       <div className="flex items-center space-x-3">
                         <div className="w-9 h-9 bg-brand-gold rounded-full flex items-center justify-center text-brand-charcoal text-xs font-bold font-serif shadow-inner">
                           BR
                         </div>
                         <div>
-                          <span className="text-xs font-semibold block">brooo 首席策略官</span>
-                          <span className="text-[10px] font-mono text-brand-gold tracking-widest uppercase">Senior Strategist</span>
+                          <span className="text-xs font-semibold block">brooo</span>
                         </div>
                       </div>
                       <span className="text-[9px] font-mono bg-brand-beige/10 text-brand-gold px-2.5 py-1 rounded-md">
@@ -433,14 +467,23 @@ ${strategyHint}
                       </span>
                     </div>
 
-                    <div className="text-xs leading-relaxed font-light whitespace-pre-line text-brand-beige/90 select-text">
+                    <div className="text-xs leading-6 font-light whitespace-pre-line text-brand-beige/90 select-text">
                       {getStrategistResponse()}
                     </div>
                   </div>
 
                   {/* Action buttons */}
-                  <div className="flex items-center justify-between border-t border-[#EBE8DF] pt-6">
+                  <div className="flex items-center justify-between border-t border-[#EBE8DF] pt-5">
                     <span className="text-[10px] text-brand-muted font-light">期待我们接下来的美学碰撞</span>
+                    {false && submittedBrief && (
+                      <button
+                        onClick={() => openEmailDraft(submittedBrief)}
+                        className="text-xs font-semibold text-brand-charcoal hover:bg-brand-charcoal/5 border border-brand-charcoal/20 px-5 py-2.5 rounded-full transition-colors cursor-pointer"
+                        id="planner-email-draft-btn"
+                      >
+                        打开邮件草稿
+                      </button>
+                    )}
                     <button
                       onClick={resetForm}
                       className="text-xs font-semibold text-brand-charcoal hover:bg-brand-charcoal/5 border border-brand-charcoal/20 px-5 py-2.5 rounded-full transition-colors cursor-pointer"
@@ -453,41 +496,7 @@ ${strategyHint}
               )}
             </AnimatePresence>
 
-            {/* Submissions History (Show only when there is records) */}
-            {history.length > 0 && (
-              <div className="mt-8 border-t border-[#EBE8DF] pt-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono tracking-widest text-brand-gold uppercase">我的共创灵感记录 MY BRIEFS ({history.length})</span>
-                  <span className="text-[9px] text-brand-muted">仅保存在您的本地浏览器中</span>
-                </div>
 
-                <div className="space-y-3 max-h-[160px] overflow-y-auto pr-1">
-                  {history.map((item) => (
-                    <div 
-                      key={item.id} 
-                      className="bg-[#FAF9F6] border border-[#EBE8DF] p-3.5 rounded-xl flex items-start justify-between text-xs"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-brand-charcoal">{item.clientName}</span>
-                          <span className="bg-brand-charcoal/5 text-brand-muted text-[9px] px-1.5 py-0.5 rounded-sm">{item.serviceType}</span>
-                        </div>
-                        <span className="text-[9px] text-brand-muted block mt-1 font-mono">{item.createdAt} · 预算: {item.budget}</span>
-                        <p className="text-[11px] text-brand-muted mt-2 font-light line-clamp-1">{item.description}</p>
-                      </div>
-                      
-                      <button
-                        onClick={() => handleDeleteBrief(item.id)}
-                        className="p-1.5 text-[#CD5C5C]/70 hover:text-[#CD5C5C] hover:bg-red-50 rounded-md transition-colors"
-                        title="删除此灵感记录"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
         </div>

@@ -69,8 +69,10 @@ export default function Hero({ onLearnMore, onStartCoCreation }: HeroProps) {
           className="text-4xl sm:text-5xl md:text-7xl font-sans text-brand-charcoal tracking-tight md:tracking-tighter leading-[1.18] md:leading-[1.08] mb-8 font-black max-w-4xl"
           id="hero-headline"
         >
-          与其追求平庸
-          <span className="block mt-2 text-brand-gold">
+          <span className="block origin-center transition-transform duration-300 ease-out hover:scale-[1.045] cursor-default">
+            与其追求平庸
+          </span>
+          <span className="block mt-2 text-brand-gold origin-center transition-transform duration-300 ease-out hover:scale-[1.045] cursor-default">
             不若重塑想象
           </span>
         </motion.h1>
@@ -80,7 +82,7 @@ export default function Hero({ onLearnMore, onStartCoCreation }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 1 }}
-          className="text-sm md:text-lg text-brand-muted font-light max-w-2xl px-1 mx-auto mb-12 leading-relaxed"
+          className="hover-text-soft text-sm md:text-lg text-brand-muted font-light max-w-2xl px-1 mx-auto mb-12 leading-relaxed"
           id="hero-manifesto"
         >
           我们拒绝公式化的工业传播，用最具冲击力的视觉语言，打磨每一份品牌灵感。

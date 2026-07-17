@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, X, ExternalLink, Play } from 'lucide-react';
+import { X, ExternalLink, Play } from 'lucide-react';
 import { PROJECTS } from '../data';
 import { Project } from '../types';
 
@@ -22,6 +22,13 @@ export default function Portfolio() {
   const isDirectVideo = (url?: string) => Boolean(url && /\.(mp4|mov|webm|ogg)(\?|$)/i.test(url));
   const isDirectImage = (url?: string) => Boolean(url && /\.(png|jpe?g|webp|gif)(\?|$)/i.test(url));
   const isPlatformLink = (url?: string) => Boolean(url && /(weixin\.qq\.com|channels\.weixin\.qq\.com|douyin\.com|xiaohongshu\.com|xhslink\.com)/i.test(url));
+  const getTitleFontSize = (title: string) => {
+    if (title.length >= 18) return '0.62rem';
+    if (title.length >= 15) return '0.68rem';
+    if (title.length >= 12) return '0.78rem';
+    return '0.95rem';
+  };
+
   const canOpenInModal = (project: Project) => {
     if (project.galleryImages?.length) return true;
     const mediaUrl = project.playUrl || project.externalUrl;
@@ -48,7 +55,7 @@ export default function Portfolio() {
             <span className="text-xs font-mono font-medium tracking-[0.3em] text-brand-gold uppercase block mb-3">
               SELECTED CASES · 精选案例
             </span>
-            <h2 className="text-3xl md:text-5xl font-sans text-brand-charcoal font-black tracking-tighter leading-tight">
+            <h2 className="text-3xl md:text-5xl font-sans text-brand-charcoal font-black tracking-tighter leading-tight origin-left transition-transform duration-300 ease-out hover:scale-[1.035] cursor-default">
               与其纸上谈兵，不若拿作品说话
             </h2>
           </div>
@@ -86,7 +93,7 @@ export default function Portfolio() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => handleProjectClick(project)}
-                className="group relative cursor-pointer bg-brand-beige border border-[#EBE8DF] rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:shadow-brand-charcoal/[0.03] transition-all duration-500 flex flex-col self-start"
+                className="work-card hover-lift-card group relative cursor-pointer bg-brand-beige border border-[#EBE8DF] rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:shadow-brand-charcoal/[0.06] transition-all duration-500 flex flex-col self-start"
                 id={`portfolio-card-${project.id}`}
               >
                 {/* Image Container with Hover Zoom & Blur */}
@@ -110,18 +117,18 @@ export default function Portfolio() {
 </div>
 
                 {/* Info Area */}
-                <div className="min-h-[64px] px-4 py-3 flex items-center justify-between gap-3 border-t border-brand-charcoal/25 bg-[#FAF9F6]/60">
+                <div className="min-h-[64px] px-4 py-3 border-t border-brand-charcoal/25 bg-[#FAF9F6]/60">
                   <div className="min-w-0">
-                    <span className="block text-[10px] font-semibold font-mono tracking-widest text-brand-gold uppercase mb-1">
+                    <span className="block text-[10px] font-semibold font-mono tracking-widest text-brand-gold uppercase mb-1 origin-left transition-transform duration-300 group-hover:scale-[1.06]">
                       {project.categoryLabel}
                     </span>
-                    <h3 className="text-sm sm:text-base font-sans text-brand-charcoal font-black tracking-tight leading-snug group-hover:text-brand-gold transition-colors duration-300 truncate">
+                    <h3
+                      className="project-title-one-line font-sans text-brand-charcoal font-black tracking-tight leading-snug group-hover:text-brand-gold transition-all duration-300 origin-left group-hover:scale-[1.02]"
+                      style={{ fontSize: getTitleFontSize(project.title) }}
+                    >
                       {project.title}
                     </h3>
                   </div>
-                  <span className="shrink-0 w-7 h-7 rounded-full border border-brand-charcoal/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-charcoal group-hover:border-brand-charcoal transition-all duration-300">
-                    <ArrowRight className="w-3 h-3" />
-                  </span>
                 </div>
               </motion.div>
             ))}

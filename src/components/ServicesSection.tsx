@@ -28,12 +28,12 @@ export default function ServicesSection() {
             <span className="text-xs font-mono font-medium tracking-[0.3em] text-brand-gold uppercase block mb-3">
               WHAT WE DO · 服务范畴
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-sans text-brand-charcoal font-black tracking-tight leading-tight max-w-4xl">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-sans text-brand-charcoal font-black tracking-tight leading-tight max-w-4xl origin-left transition-transform duration-300 ease-out hover:scale-[1.035] cursor-default">
               全域视听与创意爆发解决方案
             </h2>
           </div>
           <div className="max-w-md lg:max-w-sm">
-            <p className="text-xs md:text-sm text-brand-muted leading-relaxed font-light">
+            <p className="hover-text-soft text-xs md:text-sm text-brand-muted leading-relaxed font-light">
               我们围绕品牌生长的全生命周期，提供高品级视听制作与精细化数字引爆服务，实现“有声量、更具美感”的商业破圈。
             </p>
           </div>
@@ -48,7 +48,7 @@ export default function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ delay: index * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-brand-beige border border-[#EBE8DF] rounded-3xl p-6 lg:p-7 xl:p-8 hover:shadow-xl hover:shadow-brand-charcoal/[0.02] hover:border-brand-gold/30 transition-all duration-500 flex flex-col justify-between group relative overflow-hidden min-w-0"
+              className="hover-lift-card bg-brand-beige border border-[#EBE8DF] rounded-3xl p-6 lg:p-7 xl:p-8 hover:shadow-xl hover:shadow-brand-charcoal/[0.04] hover:border-brand-gold/30 transition-all duration-500 flex flex-col justify-between group relative overflow-hidden min-w-0"
               id={`service-card-${service.id}`}
             >
               {/* Top Accent Icon & Titles */}
@@ -65,15 +65,15 @@ export default function ServicesSection() {
                 </div>
 
                 <div className="mb-6">
-                  <h3 className="text-xl md:text-2xl font-sans font-black tracking-tight text-brand-charcoal mb-1 leading-tight">
+                  <h3 className="text-xl md:text-2xl font-sans font-black tracking-tight text-brand-charcoal mb-1 leading-tight origin-left transition-transform duration-300 group-hover:scale-[1.05]">
                     {service.title}
                   </h3>
-                  <span className="text-xs font-mono text-brand-gold uppercase tracking-wider block leading-relaxed">
+                  <span className="text-xs font-mono text-brand-gold uppercase tracking-wider block leading-relaxed origin-left transition-transform duration-300 group-hover:scale-[1.04]">
                     {service.englishTitle}
                   </span>
                 </div>
 
-                <p className="text-sm text-brand-muted leading-relaxed font-light mb-8">
+                <p className="text-sm text-brand-muted leading-relaxed font-light mb-8 origin-left transition-transform duration-300 group-hover:scale-[1.025]">
                   {service.description}
                 </p>
               </div>
