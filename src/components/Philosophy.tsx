@@ -77,41 +77,17 @@ export default function Philosophy() {
           ))}
         </div>
 
-        {/* Graphic Interlude / Brand Concept Quote */}
+        {/* Company Introduction */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="mt-20 border border-brand-charcoal/10 rounded-3xl p-8 md:p-16 bg-brand-charcoal text-brand-beige relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8"
+          className="mt-20 border border-brand-charcoal/10 rounded-3xl p-8 md:p-12 bg-brand-charcoal text-brand-beige relative overflow-hidden"
         >
-          {/* Subtle line decoration */}
-          <div className="absolute right-[-20%] bottom-[-20%] w-96 h-96 bg-brand-beige/5 rounded-full pointer-events-none blur-xl" />
-
-          <div className="max-w-2xl relative z-10">
-            <span className="text-brand-gold font-mono text-[10px] tracking-[0.3em] uppercase block mb-3">
-              CREATIVE VISION · 团队寓意
-            </span>
-            <p className="text-xl md:text-2xl font-serif font-light leading-relaxed">
-              “logo中的三个相连人像，代表了我们三位联合创始人与每一个创作者、每一个合作品牌紧密连接、共同成就的决心。”
-            </p>
-            <div className="mt-6 flex items-center space-x-3">
-              <span className="h-[1.5px] w-6 bg-brand-gold" />
-              <span className="text-xs text-brand-gold font-medium tracking-wider">不若传媒主创团队</span>
-            </div>
-          </div>
-
-          <div className="relative z-10 bg-brand-beige/5 border border-brand-beige/10 p-6 rounded-2xl max-w-xs text-center backdrop-blur-xs">
-            <p className="text-4xl font-serif text-brand-gold font-bold mb-1">3<span className="text-lg">O</span>s</p>
-            <p className="text-xs font-mono tracking-widest text-brand-beige/70 uppercase mb-3">
-              Philosophy of "brooo"
-            </p>
-            <div className="text-[11px] text-brand-beige/60 space-y-1 text-left border-t border-brand-beige/15 pt-3">
-              <p>· <span className="text-brand-gold font-medium font-mono">Origin</span> (原创)：与其模仿，不若原创。</p>
-              <p>· <span className="text-brand-gold font-medium font-mono">Outline</span> (突破)：与其盲从，不若颠覆。</p>
-              <p>· <span className="text-brand-gold font-medium font-mono">Outcome</span> (纯粹)：与其妥协，不若极致。</p>
-            </div>
-          </div>
+          <p className="relative z-10 text-sm md:text-base font-sans font-light leading-8 md:leading-9 text-brand-beige/90 max-w-5xl">
+            不若传媒是充满先锋创造力的初创型内容传媒机构。由三位00后青年合伙人联合创立。我们兼具新生代审美视野、成熟落地执行能力，打破传统传媒行业固化套路，融合实拍影视、新媒体运营、AI智能创作三大业务板块，拒绝流水线模板化量产内容，以年轻化视角读懂当下流量市场，以专业落地能力承接商业需求，兼顾高级视觉质感与真实转化效果，为各行各业品牌打造高适配、高活力、高性价比的一站式内容解决方案。
+          </p>
         </motion.div>
       </div>
     </section>

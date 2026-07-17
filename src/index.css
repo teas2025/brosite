@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&family=Noto+Serif+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -36,14 +36,58 @@
 }
 
 @theme {
-  --font-serif: "Noto Serif SC", "Cinzel", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Noto Sans SC", Georgia, serif;
+  --font-sans: "Noto Sans SC", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   
   --color-brand-beige: var(--color-brand-beige);
   --color-brand-charcoal: var(--color-brand-charcoal);
   --color-brand-muted: var(--color-brand-muted);
   --color-brand-gold: var(--color-brand-gold);
+}
+
+html {
+  overflow-x: hidden;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: "Noto Sans SC", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  text-rendering: geometricPrecision;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+p,
+li,
+label {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+button,
+a {
+  min-width: 0;
+}
+
+button span,
+a span {
+  min-width: 0;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
 }
 
 /* Bold Typography Theme Styles */
@@ -156,4 +200,31 @@
   color: var(--selection-text);
 }
 
+@media (max-width: 768px) {
+  .tracking-widest,
+  .tracking-\[0\.2em\],
+  .tracking-\[0\.3em\],
+  .tracking-\[0\.35em\],
+  .tracking-\[0\.4em\] {
+    letter-spacing: 0.08em !important;
+  }
+
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] {
+    line-height: 1.45 !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .text-4xl {
+    font-size: 2rem !important;
+    line-height: 1.18 !important;
+  }
+
+  .text-3xl {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+  }
+}
 

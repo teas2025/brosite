@@ -12,7 +12,7 @@ export default function Hero({ onLearnMore, onStartCoCreation }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen bg-brand-beige flex items-center justify-center pt-24 pb-12 overflow-hidden px-6 md:px-12"
+      className="relative min-h-screen bg-brand-beige flex items-center justify-center pt-24 pb-12 overflow-hidden px-5 sm:px-6 md:px-12"
     >
       {/* Decorative Background Grid */}
       <div className="absolute inset-0 grid-pattern opacity-40 pointer-events-none z-0"></div>
@@ -36,7 +36,7 @@ export default function Hero({ onLearnMore, onStartCoCreation }: HeroProps) {
         <span className="text-[18vw] font-black tracking-tighter uppercase text-outline opacity-25 leading-none -mt-[4.5vw]">STUDIO</span>
       </div>
 
-      <div className="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center">
+      <div className="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center min-w-0">
         {/* Animated Brand Logo Mark */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -66,7 +66,7 @@ export default function Hero({ onLearnMore, onStartCoCreation }: HeroProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl md:text-7xl font-sans text-brand-charcoal tracking-tighter leading-[1.2] md:leading-[1.1] mb-8 font-black"
+          className="text-4xl sm:text-5xl md:text-7xl font-sans text-brand-charcoal tracking-tight md:tracking-tighter leading-[1.18] md:leading-[1.08] mb-8 font-black max-w-4xl"
           id="hero-headline"
         >
           与其追求平庸
@@ -80,7 +80,7 @@ export default function Hero({ onLearnMore, onStartCoCreation }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 1 }}
-          className="text-sm md:text-lg text-brand-muted font-light max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="text-sm md:text-lg text-brand-muted font-light max-w-2xl px-1 mx-auto mb-12 leading-relaxed"
           id="hero-manifesto"
         >
           我们拒绝公式化的工业传播，用最具冲击力的视觉语言，打磨每一份品牌灵感。
@@ -99,14 +99,14 @@ export default function Hero({ onLearnMore, onStartCoCreation }: HeroProps) {
         >
           <button
             onClick={onStartCoCreation}
-            className="w-full sm:w-auto px-8 py-4 bg-brand-charcoal text-brand-beige text-xs font-bold uppercase tracking-widest rounded-full hover:bg-brand-charcoal/90 transition-all duration-300 flex items-center justify-center space-x-2 border border-brand-charcoal cursor-pointer hover:scale-[1.03]"
+            className="w-full sm:w-auto px-6 sm:px-8 py-4 bg-brand-charcoal text-brand-beige text-xs font-bold uppercase tracking-widest rounded-full hover:bg-brand-charcoal/90 transition-all duration-300 flex items-center justify-center gap-2 border border-brand-charcoal whitespace-nowrap cursor-pointer hover:scale-[1.03]"
           >
             <span>开启共创计划</span>
           </button>
 
           <button
             onClick={onLearnMore}
-            className="w-full sm:w-auto px-8 py-4 bg-transparent border border-brand-charcoal/20 text-brand-charcoal text-xs font-bold uppercase tracking-widest rounded-full hover:border-brand-charcoal hover:bg-brand-charcoal/5 transition-all duration-300 flex items-center justify-center space-x-2 cursor-pointer"
+            className="w-full sm:w-auto px-6 sm:px-8 py-4 bg-transparent border border-brand-charcoal/20 text-brand-charcoal text-xs font-bold uppercase tracking-widest rounded-full hover:border-brand-charcoal hover:bg-brand-charcoal/5 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
           >
             <Compass className="w-4 h-4 text-brand-charcoal/60" />
             <span>探索先锋案例</span>

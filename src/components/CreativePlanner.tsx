@@ -30,10 +30,9 @@ export default function CreativePlanner() {
   }, []);
 
   const services = [
-    { id: 'video', label: '影视与视频制作', eng: 'Film & Video' },
-    { id: 'account', label: '账号代运营', eng: 'Account Operations' },
-    { id: 'creator', label: '红人孵化与创作者运营', eng: 'Creator Operations' },
-    { id: 'ai-photo', label: 'AI制作与产品拍摄', eng: 'AI & Product Shooting' },
+    { id: 'video', label: '视频制作服务', eng: 'Film & Video' },
+    { id: 'account', label: '自媒体服务', eng: 'Social Media' },
+    { id: 'ai-photo', label: 'AI制作服务', eng: 'AI Production' },
   ];
 
   const budgets = [
@@ -115,11 +114,11 @@ export default function CreativePlanner() {
         strategyHint = '在10万以上的预算范畴下，不若主创团队能够为您规划一整套“情感微电影 (3分钟内) + 3个创意社交传播切片”的视听内容组合拳。我们将提供独家合作新锐导演、资深影视级摄影班底，并在叙事层面打碎陈词滥调，将品牌的核心DNA提炼为直击人心的故事。';
       }
     } else if (serviceType === 'account') {
-      strategyHint = '账号代运营不只是发发图文，更是对推荐算法与人设定位的精密狙击。我们将基于小红书和抖音的最新流量动向，在首月进行精准的人设故事线梳理和视觉统调，为您定制包含『选题规划 + 爆款脚本 + 社群转化』的整体托管方案，让每一次点赞都转化为真实的购买力。';
+      strategyHint = '自媒体服务不只是发发图文，更是对平台算法、账号定位和内容节奏的系统运营。我们将基于小红书、抖音、视频号等平台特点，为您定制包含『账号定位 + 选题规划 + 爆款脚本 + 数据复盘』的整体方案。';
     } else if (serviceType === 'ai-photo') {
       strategyHint = 'AI与产品拍摄的无缝融合，是打破空间和预算天花板的超级武器。我们将为您提供高端微距棚拍，并依托自研 AI 模型，将其极速合成为极具赛博朋克或极简艺术的高级商业大片，为您提供多风格、高产出的电商主图与社交媒体爆破海报。';
     } else {
-      strategyHint = '在红人孵化与创作者联推上，我们将为您精准匹配我们独家签约的高美感『野生艺术家』与潮流创作者，拒绝传统的硬性口播，代之以真诚深度的原生生活美学植入，为您引爆高溢价的用户向往与全网矩阵声量。';
+      strategyHint = '我们会先拆解您的业务目标、内容资产和投放场景，再组合视频、自媒体与 AI 制作能力，为您输出更适合当前阶段的内容方案。';
     }
 
     return `您好 ${clientName}，我是不若传媒 (brooo Media) 的资深创意总监。
@@ -135,9 +134,9 @@ ${strategyHint}
   };
 
   return (
-    <section id="brief-builder" className="py-24 bg-[#F5F2EA] border-t border-[#EBE8DF]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <section id="brief-builder" className="py-20 md:py-24 bg-[#F5F2EA] border-t border-[#EBE8DF]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
           {/* Column Left: Information Panel */}
           <div className="lg:col-span-5 space-y-8">
@@ -189,7 +188,7 @@ ${strategyHint}
           </div>
 
           {/* Column Right: Interactive Brief Form or Success Result */}
-          <div className="lg:col-span-7 bg-brand-beige border border-[#EBE8DF] rounded-3xl p-6 md:p-10 shadow-lg relative flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-brand-beige border border-[#EBE8DF] rounded-3xl p-5 sm:p-6 md:p-10 shadow-lg relative flex flex-col justify-between">
             
             <AnimatePresence mode="wait">
               {step < 4 ? (
@@ -202,8 +201,8 @@ ${strategyHint}
                   className="space-y-6"
                 >
                   {/* Step Indicators */}
-                  <div className="flex items-center justify-between border-b border-[#EBE8DF] pb-4">
-                    <div className="flex items-center space-x-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EBE8DF] pb-4">
+                    <div className="flex items-center gap-2">
                       <span className="text-[10px] font-mono font-bold bg-brand-charcoal text-brand-gold w-5 h-5 rounded-full flex items-center justify-center">
                         {step}
                       </span>
@@ -226,13 +225,13 @@ ${strategyHint}
                       <p className="text-xs text-brand-muted font-light mb-4">
                         我们在以下四个核心方向拥有雄厚的创意实力。请选择您当前最紧迫、最具共创意愿的一个模块：
                       </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                         {services.map((srv) => (
                           <button
                             key={srv.id}
                             type="button"
                             onClick={() => setServiceType(srv.id)}
-                            className={`p-5 rounded-2xl text-left border cursor-pointer transition-all duration-300 ${
+                            className={`p-4 sm:p-5 rounded-2xl text-left min-w-0 border cursor-pointer transition-all duration-300 ${
                               serviceType === srv.id
                                 ? 'bg-brand-charcoal text-brand-beige border-brand-charcoal shadow-md'
                                 : 'bg-[#FAF9F6] border-[#EBE8DF] text-brand-charcoal hover:border-brand-gold/60'
@@ -240,7 +239,7 @@ ${strategyHint}
                             id={`planner-service-${srv.id}`}
                           >
                             <span className="text-sm font-semibold block">{srv.label}</span>
-                            <span className={`text-[9px] font-mono tracking-wider uppercase mt-1 block ${
+                            <span className={`text-[9px] font-mono tracking-wider uppercase mt-1 block leading-relaxed ${
                               serviceType === srv.id ? 'text-brand-gold' : 'text-brand-muted'
                             }`}>
                               {srv.eng}
@@ -267,7 +266,7 @@ ${strategyHint}
                             key={b.id}
                             type="button"
                             onClick={() => setBudget(b.id)}
-                            className={`w-full p-4 rounded-xl text-left border cursor-pointer transition-all duration-300 flex items-center justify-between ${
+                            className={`w-full p-4 rounded-xl text-left border cursor-pointer transition-all duration-300 flex items-start justify-between gap-4 ${
                               budget === b.id
                                 ? 'bg-brand-charcoal text-brand-beige border-brand-charcoal shadow-md'
                                 : 'bg-[#FAF9F6] border-[#EBE8DF] text-brand-charcoal hover:border-brand-gold/60'
@@ -300,7 +299,7 @@ ${strategyHint}
                       animate={{ opacity: 1 }}
                       className="space-y-4"
                     >
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div className="space-y-1.5">
                           <label className="text-[10px] font-mono tracking-wider text-brand-muted uppercase block">
                             您的称呼 CLIENT NAME *
@@ -381,7 +380,7 @@ ${strategyHint}
                       <button
                         type="button"
                         onClick={handleNextStep}
-                        className="bg-brand-charcoal hover:bg-brand-charcoal/90 text-brand-beige text-xs font-semibold tracking-wider px-6 py-3 rounded-full flex items-center space-x-2 transition-all duration-300 cursor-pointer"
+                        className="w-full sm:w-auto bg-brand-charcoal hover:bg-brand-charcoal/90 text-brand-beige text-xs font-semibold tracking-wider px-5 sm:px-6 py-3 rounded-full flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer"
                         id="planner-next-btn"
                       >
                         <span>继续</span>
@@ -391,7 +390,7 @@ ${strategyHint}
                       <button
                         type="submit"
                         onClick={handleSubmit}
-                        className="bg-brand-gold hover:bg-brand-gold/90 text-brand-charcoal text-xs font-semibold tracking-wider px-7 py-3.5 rounded-full flex items-center space-x-2 transition-all duration-300 shadow-lg shadow-brand-gold/10 cursor-pointer"
+                        className="w-full sm:w-auto bg-brand-gold hover:bg-brand-gold/90 text-brand-charcoal text-xs font-semibold tracking-wider px-5 sm:px-7 py-3.5 rounded-full flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-brand-gold/10 cursor-pointer"
                         id="planner-submit-btn"
                       >
                         <Send className="w-3.5 h-3.5 shrink-0" />
@@ -469,7 +468,7 @@ ${strategyHint}
                       className="bg-[#FAF9F6] border border-[#EBE8DF] p-3.5 rounded-xl flex items-start justify-between text-xs"
                     >
                       <div>
-                        <div className="flex items-center space-x-2">
+                        <div className="flex items-center gap-2">
                           <span className="font-semibold text-brand-charcoal">{item.clientName}</span>
                           <span className="bg-brand-charcoal/5 text-brand-muted text-[9px] px-1.5 py-0.5 rounded-sm">{item.serviceType}</span>
                         </div>

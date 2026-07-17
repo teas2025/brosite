@@ -59,7 +59,7 @@ export default function Navbar({ activeTab, setActiveTab, onStartCoCreation, the
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 flex items-center justify-between gap-4">
         {/* Brand Logo & Name */}
         <button
           onClick={() => handleNavItemClick('hero')}
@@ -74,12 +74,12 @@ export default function Navbar({ activeTab, setActiveTab, onStartCoCreation, the
         </button>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center space-x-10">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavItemClick(item.id)}
-              className={`relative py-2 text-[15px] font-medium transition-colors duration-300 cursor-pointer focus:outline-hidden group ${
+              className={`relative py-2 text-sm xl:text-[15px] whitespace-nowrap font-medium transition-colors duration-300 cursor-pointer focus:outline-hidden group ${
                 activeTab === item.id ? 'text-brand-charcoal font-semibold' : 'text-brand-muted hover:text-brand-charcoal'
               }`}
               id={`nav-item-${item.id}`}
@@ -96,7 +96,7 @@ export default function Navbar({ activeTab, setActiveTab, onStartCoCreation, the
         </div>
 
         {/* Action Button */}
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-4">
           {/* Subtle Theme Toggle Button */}
           {toggleTheme && (
             <button
@@ -115,7 +115,7 @@ export default function Navbar({ activeTab, setActiveTab, onStartCoCreation, the
 
           <button
             onClick={onStartCoCreation}
-            className="relative overflow-hidden bg-brand-charcoal hover:bg-brand-charcoal/90 text-brand-beige text-xs font-semibold tracking-wider px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-brand-charcoal/10 cursor-pointer flex items-center justify-center space-x-2 border border-brand-charcoal"
+            className="relative overflow-hidden bg-brand-charcoal hover:bg-brand-charcoal/90 text-brand-beige text-xs font-semibold tracking-wider px-4 xl:px-5 py-2.5 rounded-full whitespace-nowrap transition-all duration-300 hover:shadow-lg hover:shadow-brand-charcoal/10 cursor-pointer flex items-center justify-center space-x-2 border border-brand-charcoal"
             id="nav-action-btn"
           >
             <span>开启共创计划</span>
@@ -123,7 +123,7 @@ export default function Navbar({ activeTab, setActiveTab, onStartCoCreation, the
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-1.5 text-brand-charcoal hover:bg-[#EBE8DF] rounded-md transition-colors"
@@ -137,7 +137,7 @@ export default function Navbar({ activeTab, setActiveTab, onStartCoCreation, the
 
       {/* Mobile Drawer Navigation */}
       <div
-        className={`fixed inset-y-0 right-0 z-40 w-72 bg-brand-beige border-l border-[#EBE8DF] shadow-2xl p-6 transition-transform duration-500 md:hidden ${
+        className={`fixed inset-y-0 right-0 z-40 w-72 bg-brand-beige border-l border-[#EBE8DF] shadow-2xl p-6 transition-transform duration-500 lg:hidden ${
           mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -203,7 +203,7 @@ export default function Navbar({ activeTab, setActiveTab, onStartCoCreation, the
       {/* Background Dim Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}

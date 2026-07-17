@@ -2,9 +2,12 @@ export interface Project {
   id: string;
   title: string;
   client: string;
-  category: 'video' | 'account' | 'creator' | 'ai-photo';
+  category: 'video' | 'account' | 'ai-photo';
   categoryLabel: string;
   image: string;
+  playUrl?: string;
+  externalUrl?: string;
+  galleryImages?: string[];
   description: string;
   details: {
     challenge: string;
